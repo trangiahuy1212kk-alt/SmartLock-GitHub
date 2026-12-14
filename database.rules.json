@@ -1,0 +1,24 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "accounts": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": false
+      }
+    },
+    "accessUsers": {
+      ".read": false,
+      ".write": false
+    },
+    "control": {
+      ".read": false,
+      ".write": false
+    },
+    "deviceAccounts": {
+      ".read": false,
+      ".write": false
+    }
+  }
+}

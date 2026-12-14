@@ -1,0 +1,138 @@
+{
+  "version": 0,
+  "deviceId": "lock01",
+  "users": {
+    "U001": {
+      "id": "U001",
+      "name": "Huy",
+      "role": "User",
+      "enabled": true,
+      "policy": "SINGLE_FACTOR",
+      "factorPair": "NONE",
+      "validFrom": 0,
+      "validUntil": 4102444800000,
+      "schedule": {
+        "timezone": "Asia/Ho_Chi_Minh",
+        "daysMask": 127,
+        "startMinute": 0,
+        "endMinute": 1440
+      },
+      "version": 1
+    },
+    "U002": {
+      "id": "U002",
+      "name": "An",
+      "role": "User",
+      "enabled": true,
+      "policy": "TWO_FACTOR",
+      "factorPair": "RFID_PIN",
+      "validFrom": 0,
+      "validUntil": 4102444800000,
+      "schedule": {
+        "timezone": "Asia/Ho_Chi_Minh",
+        "daysMask": 127,
+        "startMinute": 0,
+        "endMinute": 1440
+      },
+      "version": 1
+    },
+    "U003": {
+      "id": "U003",
+      "name": "Binh",
+      "role": "User",
+      "enabled": false,
+      "policy": "SINGLE_FACTOR",
+      "factorPair": "NONE",
+      "validFrom": 0,
+      "validUntil": 4102444800000,
+      "schedule": {
+        "timezone": "Asia/Ho_Chi_Minh",
+        "daysMask": 127,
+        "startMinute": 0,
+        "endMinute": 1440
+      },
+      "version": 1
+    }
+  },
+  "credentials": {
+    "demo-U001-PIN": {
+      "id": "demo-U001-PIN",
+      "userId": "U001",
+      "type": "PIN",
+      "state": "ACTIVE",
+      "validFrom": 0,
+      "validUntil": 4102444800000
+    },
+    "demo-U001-RFID": {
+      "id": "demo-U001-RFID",
+      "userId": "U001",
+      "type": "RFID",
+      "state": "ACTIVE",
+      "validFrom": 0,
+      "validUntil": 4102444800000,
+      "uid": "01020304"
+    },
+    "demo-U002-PIN": {
+      "id": "demo-U002-PIN",
+      "userId": "U002",
+      "type": "PIN",
+      "state": "ACTIVE",
+      "validFrom": 0,
+      "validUntil": 4102444800000
+    },
+    "demo-U002-RFID": {
+      "id": "demo-U002-RFID",
+      "userId": "U002",
+      "type": "RFID",
+      "state": "ACTIVE",
+      "validFrom": 0,
+      "validUntil": 4102444800000,
+      "uid": "A1B2C3D4"
+    },
+    "demo-U003-PIN": {
+      "id": "demo-U003-PIN",
+      "userId": "U003",
+      "type": "PIN",
+      "state": "ACTIVE",
+      "validFrom": 0,
+      "validUntil": 4102444800000
+    },
+    "demo-U003-RFID": {
+      "id": "demo-U003-RFID",
+      "userId": "U003",
+      "type": "RFID",
+      "state": "ACTIVE",
+      "validFrom": 0,
+      "validUntil": 4102444800000,
+      "uid": "DEADBEEF"
+    }
+  },
+  "pinVerifiers": {
+    "demo-U001-PIN": {
+      "algorithm": "PBKDF2_HMAC_SHA256",
+      "iterations": 10000,
+      "saltHex": "64656d6f2d553030312d73616c742d41",
+      "hashHex": "6850bcf666b67ab325c3c7b061bc44059e024c5f60b59789745114e5f3b36285"
+    },
+    "demo-U002-PIN": {
+      "algorithm": "PBKDF2_HMAC_SHA256",
+      "iterations": 10000,
+      "saltHex": "64656d6f2d553030322d73616c742d42",
+      "hashHex": "5079ab35d4e5a47e36bc2bc451181ef06c306ef7fcd812f88f419aa32a079603"
+    },
+    "demo-U003-PIN": {
+      "algorithm": "PBKDF2_HMAC_SHA256",
+      "iterations": 10000,
+      "saltHex": "64656d6f2d553030332d73616c742d43",
+      "hashHex": "14a07133e55aa2bf31ee627fcfde9412244287e3898382a9fa0e6ef327758f2e"
+    }
+  },
+  "settings": {
+    "authTimeoutSeconds": 20,
+    "unlockSeconds": 5,
+    "maxFailedAttempts": 3,
+    "lockoutSeconds": 30,
+    "doorHeldOpenSeconds": 10
+  },
+  "bootstrapDemo": true
+}
