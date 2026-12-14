@@ -1,4 +1,5 @@
 import https from 'node:https';
+import http from 'node:http';
 import {readFile} from 'node:fs/promises';
 import {randomBytes,randomUUID,pbkdf2,createHash} from 'node:crypto';
 import {promisify} from 'node:util';
@@ -360,10 +361,7 @@ async function api(req,path){
  throw fail('API không tồn tại.',404);
 }
 const files={'/':'public/index.html','/app.js':'public/app.js','/style.css':'public/style.css','/domain.mjs':'domain.mjs'};
-const server=https.createServer({
-  cert: await readFile('C:/SmartLock-Secrets/tls/server.pem'),
-  key: await readFile('C:/SmartLock-Secrets/tls/server-key.pem')
-}, async(req,res)=>{
+const requestHandler=async(req,res)=>{
  res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Cache-Control','no-store');
  let path='';
  try{
@@ -375,12 +373,19 @@ const server=https.createServer({
   res.setHeader('Content-Type',(path.endsWith('.js')||path.endsWith('.mjs'))?'text/javascript; charset=utf-8':path.endsWith('.css')?'text/css; charset=utf-8':'text/html; charset=utf-8');
   res.end(await readFile(new URL(files[path],import.meta.url)));
  }catch(e){if(path==='/api/device/events')console.error(`DEVICE_EVENTS_REJECTED status=${e.status||500}: ${e.message}`);res.statusCode=e.status||500;res.setHeader('Content-Type','application/json');res.end(JSON.stringify({error:e.status?e.message:'Lỗi máy chủ. Kiểm tra cấu hình Firebase và kết nối.'}));}
-});
+};
+const localTls=process.env.LOCAL_TLS==='1';
+const server=localTls
+ ? https.createServer({
+    cert: await readFile('C:/SmartLock-Secrets/tls/server.pem'),
+    key: await readFile('C:/SmartLock-Secrets/tls/server-key.pem')
+   },requestHandler)
+ : http.createServer(requestHandler);
 server.requestTimeout=30000;
-const listenPort=Number(process.env.PORT)||3000;
-const listenHost=process.env.HOST||'127.0.0.1';
+const listenPort=Number(process.env.PORT)||(localTls?3001:8080);
+const listenHost=process.env.HOST||'0.0.0.0';
 server.listen(
   listenPort,
   listenHost,
-  () => console.log(`SmartLock listening on ${listenHost}:${listenPort}; local dashboard: https://localhost:${listenPort}`)
+  () => console.log(`SmartLock listening on ${listenHost}:${listenPort}; dashboard: ${localTls?'https':'http'}://localhost:${listenPort}`)
 );
